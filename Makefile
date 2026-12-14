@@ -36,6 +36,12 @@ ifeq ($(MSGPACK_ENABLED),1)
 	LDFLAGS += $(MSGPACK_DETECTED_LIBS) $(MSGPACK_LIBS)
 endif
 
+# libevent search paths from pkg-config (needed for Homebrew); empty for system installs on Linux
+LIBEVENT_CFLAGS := $(shell $(PKG_CONFIG) --cflags libevent 2>/dev/null)
+LIBEVENT_LDFLAGS := $(shell $(PKG_CONFIG) --libs-only-L libevent 2>/dev/null)
+CFLAGS += $(LIBEVENT_CFLAGS)
+LDFLAGS += $(LIBEVENT_LDFLAGS)
+
 # if `make` is run with DEBUG=1, include debug symbols
 DEBUG_FLAGS=
 ifeq ($(DEBUG),1)
