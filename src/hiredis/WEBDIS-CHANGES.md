@@ -15,3 +15,7 @@ In `fmacros.h`, the definition of `_POSIX_C_SOURCE` is wrapped in `#ifndef`, so 
 ## Keepalive interval
 
 Added `redisEnableKeepAliveWithInterval(redisContext *c, int interval)` to `hiredis.c` and `hiredis.h`, backported from a later Hiredis version. `redisEnableKeepAlive` now returns the result of `redisKeepAlive` directly.
+
+## SSL leak fix
+
+In `ssl.c`, `redisInitiateSSLWithContext` now frees the `SSL` object it created when `redisSSLConnect` fails, backported from https://github.com/redis/hiredis/commit/5f4382247a0074d2080921956cd9784bbd1824c2 (redis/hiredis#939, first shipped in Hiredis v1.1.0). The `SSL_free(ssl)` removal from `redisSSLConnect` in that commit does not apply: v1.0.2 never had the earlier fix (redis/hiredis@aefef89) that added it.
