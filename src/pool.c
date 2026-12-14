@@ -202,6 +202,7 @@ pool_connect(struct pool *p, int db_num, int attach) {
 			if(ac->c.err) { /* non-zero on error */
 				slog(p->w->s, WEBDIS_ERROR, ac->c.errstr, 0);
 			}
+			redisAsyncFree(ac);
 			pool_schedule_reconnect(p);
 			return NULL;
 		}
