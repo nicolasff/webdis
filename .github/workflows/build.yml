@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os_name: [macos-14, macos-15]
+        os_name: [macos-15, macos-26]
 
     runs-on: ${{ matrix.os_name }}
 
